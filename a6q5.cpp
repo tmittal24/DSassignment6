@@ -1,0 +1,5 @@
+#include <iostream>
+using namespace std;
+struct Node{int data;Node*next;};
+class LL{Node*head;public:LL(){head=NULL;}void insert(int d){Node*n=new Node; n->data=d; n->next=NULL; if(!head){ head=n; return;} Node*t=head; while(t->next) t=t->next; t->next=n;}void makeCircular(int pos){ if(!head) return; if(pos<0) return; Node*t=head; int idx=0; Node*target=NULL; while(t->next){ if(idx==pos) target=t; t=t->next; idx++; } if(idx==pos) target=t; if(!target) return; t->next=target;}bool isCircular(){ if(!head) return false; Node*t=head->next; while(t&&t!=head) t=t->next; return t==head;}void display(){ if(!head){ cout<<\"Empty\"<<endl; return;} Node*t=head; while(t){ cout<<t->data; if(t->next) cout<<\" -> \"; t=t->next; } cout<<endl; }};
+int main(){ LL l; int n,v; cout<<\"Enter number of nodes:\"; cin>>n; for(int i=0;i<n;i++){ cin>>v; l.insert(v);} cout<<\"Enter position to link last node to (-1 for none):\"; int p; cin>>p; if(p>=0) l.makeCircular(p); cout<<(l.isCircular()?\"True\":\"False\")<<endl; return 0;}
